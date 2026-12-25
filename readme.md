@@ -1,103 +1,113 @@
 # Employee Review System
 
-Employee reviews system is a project on performance reviews management of employees. Here the employee need to create there account and login and admin assign feedback to employees to take feedback
-for other employees and admin can see all reviews and assign tasks and view and edit details of all employees also can remove. The admin can promote other employees to admin and also can give feedbacks.
+A web app for peer performance reviews. Admins choose who reviews whom, employees write feedback for their colleagues, and everyone can read the feedback they have received.
 
-## Table of Contents
+**Live demo:** https://employee-review-system-r8tw.onrender.com/api/employee/register<br>
+**Video walkthrough:** https://youtu.be/mvHhUozvC0w
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Technologies Used](#technologies-used)
-- [Folder Structure](#folder-structure)
-- [Code Samples](#code-samples)
-- [Contributors](#contributors)
-
-
-## Introduction
-
-The Employee Review System is designed to streamline the process of employee feedback and performance evaluation. It includes functionalities for both employees and administrators:
-
-- **Employees**: Can submit feedback on their peers' performance which are assigned to them by admin, view received feedback, and view submitted feedbacks.
-- **Administrators**: Have access to an admin dashboard to oversee all reviews, assign feedback tasks, manage employees, and view aggregated performance data.
+![Admin dashboard](docs/screenshots/admin.png)
 
 ## Features
 
-- **User Authentication**: Secure login system for employees and admins.
-- **Feedback Submission**: Employees can provide feedback on their peers.
-- **Performance Metrics**: Visualization of performance statistics.
-- **Admin Dashboard**: A dedicated space for administrators to manage reviews and employees and give feedbacks and also can update their feedbacks.
-- **Employee Management**: CRUD operations for employee records.
+**Employees**
 
-## Installation
+- Sign up and log in
+- Write feedback for the colleagues assigned to them
+- See the feedback they have received and given
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ParmodKumar28/Employee-Review-System.git
+**Admins**
 
-2.Navigate to the root directory:
-- cd Employee-Review-System
+- Dashboard with employee, pending and completed feedback counts
+- Assign one employee to review another
+- Add, edit and remove employees, or promote them to admin
+- View all pending and completed feedback
+- Give feedback too, and edit it later
 
-Install dependenciefa-spin
-- npm install
+## Screenshots
 
-## Usage
+**Assign a review**
 
-1. Start the application
-- npm Start
+![Assign feedback form](docs/screenshots/assign.png)
 
-2. Access the application in a web browser: `http://localhost:<Port-Number>`
+**Write feedback**
 
-## Technologies Used
+![Employee writing feedback](docs/screenshots/give-feedback.png)
 
-- Node.js
-- Express
-- MongoDB 
-- Mongoose 
-- bcrypt 
-- dotenv 
-- ejs
-- express-session 
-- express-ejs-layouts 
-- cookie-parser 
+**Feedback received and given**
 
-## Folder Structure 
-`/src`: Contains all project source files 
-`/public`: Public assets like Css folder for style code and assets folder for logo
-`/views`: EJS view templates 
-`/config`: Configration files like database connections
+![Employee feedback page](docs/screenshots/my-feedback.png)
 
-## Routes
--There are three features following mvc pattern in the src folder and there routes are:-
+**Manage employees**
 
-## Feedback Routes
-### feedbackRouter.get('/assigned',auth, getAssignedFeedbacks);
-### feedbackRouter.post('/:feedbackId/submit', auth, postSubmitFeedback);
-### feedbackRouter.get('/received', auth, getFeedbackReceived);
-### feedbackRouter.get('/employees-feedback', auth, getAllEmployeesFeedback);
-### feedbackRouter.post('/:feedbackId/update', auth, postUpdateFeedback);
-   
-## Employee Routes
-### employeeRouter.get('/', auth, getEmployeeHomePage);
-### employeeRouter.get('/register', getSignInForm);
-### employeeRouter.post('/signup', registerUser);
-### employeeRouter.post('/signin', signIn);
-### employeeRouter.get('/logout', logout);
-### Admin features
-### employeeRouter.get('/:employeeId/delete', auth, deleteEmployee);
-### employeeRouter.post('/:employeeId/update', auth, updateEmployee);
+![All employees page](docs/screenshots/employees.png)
 
-## Admin Routes
-### adminRouter.get('/', auth, getAdminHomePage);
-### adminRouter.get('/assign', auth, getAssignPage);
-### adminRouter.post('/assign', auth, postAssignFeedback);
-### adminRouter.post('/add-employee', auth, postAddNewEmployee);
-### adminRouter.get('/employees', auth, getAllEmployees);
+**All feedback**
 
-## Thankyou, I tried to make this project ui cool enough and attractive and easy to use and i used Html, Css, Javascript and Bootstrap for that and i hope you will like this.
-Follow on github for more.
+![Completed and pending feedback](docs/screenshots/all-feedback.png)
 
-### Github Repository: - https://github.com/ParmodKumar28/Employee-Review-System
-### Hosted Url:-  https://employee-review-system-r8tw.onrender.com/api/employee/register
-### Video Link: - https://youtu.be/mvHhUozvC0w
+## Tech Stack
+
+| Part | Technology |
+| --- | --- |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Pages | EJS, Bootstrap 5 |
+| Login | express-session, bcrypt |
+
+## Getting Started
+
+You need [Node.js](https://nodejs.org) and a MongoDB database (local or Atlas).
+
+```bash
+git clone https://github.com/ParmodKumar28/Employee-Review-System.git
+cd Employee-Review-System
+npm install
+```
+
+Create a `.env` file in the main folder:
+
+```env
+PORT=3000
+MONGO_DB=mongodb://127.0.0.1:27017/employee-review
+```
+
+Start the app:
+
+```bash
+node index.js
+```
+
+Open `http://localhost:3000`. Choose the **Admin** role when you sign up to try the admin side.
+
+## Main Routes
+
+| Route | Page |
+| --- | --- |
+| `/api/employee/register` | Sign in and sign up |
+| `/api/employee` | Employee home |
+| `/api/feedback/assigned` | Feedback to write |
+| `/api/feedback/received` | Feedback received and given |
+| `/api/admin` | Admin dashboard |
+| `/api/admin/assign` | Assign a review |
+| `/api/admin/employees` | Manage employees |
+| `/api/feedback/employees-feedback` | All feedback |
+
+## Project Structure
+
+```
+Employee-Review-System/
+├── config/           # MongoDB connection
+├── public/           # CSS and logo
+├── src/
+│   ├── features/
+│   │   ├── admin/    # Dashboard, assigning and employees
+│   │   ├── employee/ # Sign up, login and employee records
+│   │   └── feedback/ # Writing and viewing feedback
+│   ├── middlewares/  # Login check
+│   └── views/        # EJS pages
+└── index.js          # App entry point
+```
+
+## Author
+
+**Parmod Kumar** – [@ParmodKumar28](https://github.com/ParmodKumar28)
